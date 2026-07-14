@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINAL — Painel</title>
+<style>
+  :root{
+    --bg: #0a0b09;
+    --bg-panel: #12130f;
+    --bone: #e7e2d2;
+    --bone-dim: #8b8778;
+    --amber: #ffb020;
+    --amber-dim: #8a5e17;
+    --red: #b3251f;
+    --line: #262620;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; background:var(--bg); color:var(--bone);
+    font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;
+    min-height:100vh;
+  }
+  .mono{ font-family:'JetBrains Mono','Courier New',monospace; }
+
+  header{
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid var(--line);
+    text-align:center;
+  }
+  header .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:3px; color:var(--amber-dim);
+    text-transform:uppercase;
+  }
+  header h1{
+    font-family:'JetBrains Mono',monospace;
+    font-size: 26px; letter-spacing:3px; margin:10px 0 4px;
+  }
+  header a{
+    color: var(--amber-dim);
+    font-size: 12px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  main{
+    max-width: 720px; margin: 0 auto; padding: 30px 20px 80px;
+  }
+
+  .panel{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    padding: 22px;
+    margin-bottom: 26px;
+  }
+  .panel h2{
+    font-family:'JetBrains Mono',monospace;
+    font-size: 14px; letter-spacing:2px; text-transform:uppercase;
+    color: var(--amber); margin: 0 0 16px;
+  }
+
+  label{
+    display:block; font-family:'JetBrains Mono',monospace;
+    font-size: 11px; letter-spacing:1px; text-transform:uppercase;
+    color: var(--bone-dim); margin: 14px 0 6px;
+  }
+  input[type=text], input[type=number], textarea{
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--bone);
+    padding: 10px 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+  }
+  textarea{ min-height: 100px; resize: vertical; line-height:1.5; }
+  input:focus, textarea:focus{ outline: 1px solid var(--amber-dim); }
+
+  .checkbox-row{
+    display:flex; align-items:center; gap:8px; margin-top:16px;
+  }
+  .checkbox-row input{ width:auto; }
+  .checkbox-row label{ margin:0; }
+
+  .btn-row{ margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; }
+
+  button{
+    font-family:'JetBrains Mono',monospace;
+    font-size: 12px; letter-spacing:1px; text-transform:uppercase;
+    padding: 10px 18px;
+    border: 1px solid var(--amber-dim);
+    background: transparent;
+    color: var(--amber);
+    cursor: pointer;
+  }
+  button:hover{ background: rgba(255,176,32,0.08); }
+  button.primary{ background: var(--amber); color: #1a1200; border-color: var(--amber); }
+  button.primary:hover{ background: #ffc24d; }
+  button.danger{ border-color: var(--red); color: var(--red); }
+  button.danger:hover{ background: rgba(179,37,31,0.1); }
+  button.ghost{ border-color: var(--line); color: var(--bone-dim); }
+
+  .entry-row{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap: 12px; padding: 14px 0; border-bottom: 1px dashed var(--line);
+  }
+  .entry-row:last-child{ border-bottom:none; }
+  .entry-row .info .day{
+    font-family:'JetBrains Mono',monospace; color: var(--amber); font-size:12px;
+  }
+  .entry-row .info .title{ font-size:15px; margin-top:4px; }
+  .entry-row .info .date{
+    font-family:'JetBrains Mono',monospace; color: var(--bone-dim); font-size:11px; margin-top:2px;
+  }
+  .entry-row .actions{ display:flex; gap:8px; flex-shrink:0; }
+  .entry-row .actions button{ padding: 6px 12px; font-size: 11px; }
+
+  .empty{
+    color: var(--bone-dim); font-size: 13px; text-align:center; padding: 20px 0;
+  }
+
+  .status-msg{
+    font-family:'JetBrains Mono',monospace;
+    font-size: 12px; color: var(--amber);
+    margin-top: 10px; min-height: 16px;
+  }
+
+  .note{
+    font-size: 12px; color: var(--bone-dim); line-height:1.6; margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">// painel de controle</div>
+  <h1>SINAL — ATUALIZAR</h1>
+  <a href="diario.html">← ver o site</a>
+</header>
+
+<main>
+
+  <div class="panel">
+    <h2 id="formTitle">Novo registro</h2>
+    <input type="hidden" id="editId">
+
+    <label for="dia">Dia</label>
+    <input type="number" id="dia" min="1">
+
+    <label for="data">Data (ex: 17/07)</label>
+    <input type="text" id="data" placeholder="17/07">
+
+    <label for="titulo">Título</label>
+    <input type="text" id="titulo" placeholder="O que aconteceu hoje">
+
+    <label for="texto">Texto</label>
+    <textarea id="texto" placeholder="Descreva o dia..."></textarea>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="critico">
+      <label for="critico" style="margin:0">Marcar como registro crítico (destaque vermelho)</label>
+    </div>
+
+    <div class="btn-row">
+      <button class="primary" onclick="salvar()">Salvar registro</button>
+      <button class="ghost" id="cancelBtn" onclick="cancelarEdicao()" style="display:none">Cancelar edição</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Registros salvos</h2>
+    <div id="lista"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Backup</h2>
+    <p class="note">Os registros ficam salvos só neste navegador. Exporte um backup de vez em quando, ou depois de fazer várias mudanças, pra não correr risco de perder o conteúdo.</p>
+    <div class="btn-row">
+      <button onclick="exportarJSON()">Exportar backup (.json)</button>
+      <button class="ghost" onclick="document.getElementById('importFile').click()">Importar backup</button>
+      <button class="danger" onclick="apagarTudo()">Apagar tudo</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)">
+  </div>
+
+</main>
+
+<script>
+  const STORAGE_KEY = 'sinal_entries_v1';
+
+  // mesmos registros iniciais do site, usados só pra semear o painel
+  // na primeira vez que ele é aberto (se ainda não existir nada salvo)
+  const SEED = [
+    { dia: 1, data: "14/07", titulo: "O céu ficou da cor errada",
+      texto: "Não teve aviso. Só o rádio cortando no meio de uma frase e o céu ficando cinza-esverdeado por três horas. Ninguém na rua sabia dizer o que era. Guardei água, guardei comida enlatada, guardei silêncio.",
+      critico: true },
+    { dia: 2, data: "15/07", titulo: "Sem sinal",
+      texto: "Celular sem rede. Internet fora. Encontrei um rádio a manivela na casa do vizinho — ele não vai mais precisar. Só estática nas frequências que conheço.",
+      critico: false },
+    { dia: 3, data: "16/07", titulo: "Primeiro contato",
+      texto: "Duas pessoas passaram pela rua de manhã, vindas do centro. Não contaram muita coisa, só que era pra evitar ir pra lá. Fechei os postigos antes de escurecer.",
+      critico: false }
+  ];
+
+  function getEntries(){
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved){
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      } catch(e) {}
+    }
+    return [...SEED];
+  }
+
+  function setEntries(entries){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  }
+
+  function nextDay(entries){
+    if (!entries.length) return 1;
+    return Math.max(...entries.map(e => e.dia)) + 1;
+  }
+
+  function renderLista(){
+    const entries = [...getEntries()].sort((a,b) => b.dia - a.dia);
+    const lista = document.getElementById('lista');
+
+    if (!entries.length){
+      lista.innerHTML = '<div class="empty">Nenhum registro ainda.</div>';
+      return;
+    }
+
+    lista.innerHTML = entries.map(e => `
+      <div class="entry-row">
+        <div class="info">
+          <div class="day mono">DIA ${String(e.dia).padStart(3,'0')} ${e.critico ? '⚠' : ''}</div>
+          <div class="title">${escapeHtml(e.titulo)}</div>
+          <div class="date">${escapeHtml(e.data)}</div>
+        </div>
+        <div class="actions">
+          <button class="ghost" onclick="editar(${e.dia})">Editar</button>
+          <button class="danger" onclick="remover(${e.dia})">Excluir</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str ?? '';
+    return div.innerHTML;
+  }
+
+  function limparForm(){
+    document.getElementById('editId').value = '';
+    document.getElementById('dia').value = nextDay(getEntries());
+    document.getElementById('data').value = '';
+    document.getElementById('titulo').value = '';
+    document.getElementById('texto').value = '';
+    document.getElementById('critico').checked = false;
+    document.getElementById('formTitle').textContent = 'Novo registro';
+    document.getElementById('cancelBtn').style.display = 'none';
+  }
+
+  function editar(dia){
+    const entries = getEntries();
+    const e = entries.find(x => x.dia === dia);
+    if (!e) return;
+    document.getElementById('editId').value = e.dia;
+    document.getElementById('dia').value = e.dia;
+    document.getElementById('data').value = e.data;
+    document.getElementById('titulo').value = e.titulo;
+    document.getElementById('texto').value = e.texto;
+    document.getElementById('critico').checked = !!e.critico;
+    document.getElementById('formTitle').textContent = `Editando dia ${e.dia}`;
+    document.getElementById('cancelBtn').style.display = 'inline-block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function cancelarEdicao(){
+    limparForm();
+  }
+
+  function remover(dia){
+    if (!confirm(`Excluir o registro do dia ${dia}?`)) return;
+    let entries = getEntries();
+    entries = entries.filter(e => e.dia !== dia);
+    setEntries(entries);
+    renderLista();
+    mostrarStatus('Registro excluído.');
+  }
+
+  function salvar(){
+    const editId = document.getElementById('editId').value;
+    const dia = parseInt(document.getElementById('dia').value, 10);
+    const data = document.getElementById('data').value.trim();
+    const titulo = document.getElementById('titulo').value.trim();
+    const texto = document.getElementById('texto').value.trim();
+    const critico = document.getElementById('critico').checked;
+
+    if (!dia || !data || !titulo || !texto){
+      mostrarStatus('Preencha dia, data, título e texto.', true);
+      return;
+    }
+
+    let entries = getEntries();
+
+    if (editId !== ''){
+      // edição: substitui o registro do dia original
+      const originalDia = parseInt(editId, 10);
+      entries = entries.filter(e => e.dia !== originalDia);
+    } else {
+      // novo: se já existir esse dia, substitui (evita duplicar)
+      entries = entries.filter(e => e.dia !== dia);
+    }
+
+    entries.push({ dia, data, titulo, texto, critico });
+    setEntries(entries);
+    renderLista();
+    limparForm();
+    mostrarStatus('Registro salvo. Abra ou atualize o site para ver.');
+  }
+
+  function mostrarStatus(msg, erro){
+    const el = document.getElementById('statusMsg');
+    el.textContent = msg;
+    el.style.color = erro ? 'var(--red)' : 'var(--amber)';
+    setTimeout(() => { el.textContent = ''; }, 3500);
+  }
+
+  function exportarJSON(){
+    const entries = getEntries();
+    const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sinal-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importarJSON(event){
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!Array.isArray(parsed)) throw new Error('formato inválido');
+        setEntries(parsed);
+        renderLista();
+        mostrarStatus('Backup importado com sucesso.');
+      } catch(e){
+        mostrarStatus('Arquivo inválido.', true);
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  function apagarTudo(){
+    if (!confirm('Isso vai apagar todos os registros deste navegador. Tem certeza?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    renderLista();
+    limparForm();
+    mostrarStatus('Todos os registros foram apagados.');
+  }
+
+  // inicialização
+  if (!localStorage.getItem(STORAGE_KEY)){
+    setEntries(SEED);
+  }
+  limparForm();
+  renderLista();
+</script>
+
+</body>
+</html>
